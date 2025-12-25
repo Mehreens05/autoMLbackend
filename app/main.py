@@ -15,12 +15,20 @@ app = FastAPI(title="AutoML Backend")
 # CORS for React
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173",
-                   "https://mlproject-d1jg-e81bymz7m-meh5reeens-projects.vercel.app"],
+    allow_origins=["http://localhost:5173","https://mlproject-chi.vercel.app"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origin_regex=r'https://.*\.vercel\.app',
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 # Register Routers
 app.include_router(dataset_router, prefix="/api/dataset", tags=["Dataset"])
